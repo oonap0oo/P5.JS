@@ -989,6 +989,29 @@ A still image from the ever changing output;
 
 ![spherical-rosette-to-rings/spherical-rosette-to-rings.png](spherical-rosette-to-rings/spherical-rosette-to-rings.png)
 
+## Galaxy
+
+Rotating Galaxy is based on [BASIC code shown by Eric Schraf in a post in the FB group "BASIC Programming Language"](https://www.facebook.com/groups/2057165187928233/permalink/3970851503226249/)
+
+    t=0;w=255
+    draw=_=>{t++||(createCanvas(W=2*w,W),noStroke(),r=random)
+    background(randomSeed(1))
+    for(n=1e4;n--;){d=log(r()+6e-5);a=TAU*r();u=42*d*sin(a);v=35*d*cos(a)
+    c=cos(D=3*d+t/60);s=sin(D);x=u*c+v*s;y=-u*s+v*c+r()*14
+    X=1.4*x+.6*y;Y=.2*x+.8*y;fill(w,w+130*d,0);rect(w+X,w+Y,2)}}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/9xQdl9Wr6)
+
+The code on Github:
+
+* Javascript code file [sketch.js](galaxy/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](galaxy/index.html)
+
+An animated GIF showing the output:
+
+![galaxy/galaxy.gif](galaxy/galaxy.gif)
+
 ## Aizawa Attractor
 
 This code displays a rotating rendering of the [Aizawa Attractor](http://www.3d-meier.de/tut19/Seite3.html) using an Euler approximation.
@@ -1016,9 +1039,104 @@ The code on Github:
 
 * HTML file to run javascript in browser: [index.html](aizawa-attractor/index.html)
 
-A still image from the ever changing output;
+An animated GIF showing the output:
 
 ![aizawa-attractor/aizawa-attractor-short.gif](aizawa-attractor/aizawa-attractor-short.gif)
+
+## Hopalong Fractal
+
+A rendering of the Hopalong Fractal. Colored points are drawn at coordinates x,y. The coordinates are continuously modified according to:
+
+    xnew = y-1-sqrt(abs(b*x-1-c))*Math.sign(x-1)
+	ynew = a-x-1
+
+The color is defined by counter T.
+
+    t=T=0;B=255;w=300;a=4;b=6;c=2;x=.7;y=-.3//Hopalong Fractal #p5js
+    draw=_=>{t++||createCanvas(W=2*w,W)+background(0)+noStroke()
+    for(m=10;fill(T%B,(3*T)&B,(5*T++)&B),m--;)
+    for(k=3e3;k--;){[x,y]=[y-1-sqrt(abs(b*x-1-c))*Math.sign(x-1),a-x-1];
+    rect(X=w+x,Y=w+y,1)}}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/fohmRq5Jj)
+
+The code on Github:
+
+* Javascript code file [sketch.js](hopalong-fractal/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](hopalong-fractal/index.html)
+
+A still image from the ever changing output:
+
+![hopalong-fractal/hopalong.png](hopalong-fractal/hopalong.png)
+
+## Logistic Eye
+
+logistic-eye
+
+Using the Logistic Map equation to determine the next polar coordinates of each point.
+
+    rnew = a*r*(1-r)
+    angle-new = a*angle*(1-angle)
+
+The calculation of x,y is modified to generate a spiral effect bt adding r*3 and to make the image rotating by adding t/90 to the original angle.
+
+	x=r*cos(PI*angle-t/90+r*3)
+	y=R*sin(PI*angle-t/90+r*3)
+	
+The code as usual less then 280 characters
+
+    t=0;b=255;a=4// #p5js
+    draw=_=>{t||createCanvas(W=2*b,W)+noStroke()+fill(0,b,0)
+    background(0,t?50:b)
+    r=d=.5;a=3.8+.2*sin(T=t++/b);A=3.8+.2*sin(T+2)
+    for(k=3e3;k--;){r=a*r*(1-r);d=A*d*(1-d)
+    x=(R=b*r)*cos(D=PI*d-t/90+r*3);y=R*sin(D)
+    rect(b+x,b+y,1);rect(b-x,b-y,1)}}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/uARoYj8gn)
+
+The code on Github:
+
+* Javascript code file [sketch.js](logistic-eye/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](logistic-eye/index.html)
+
+A still image from the ever changing output:
+
+![logistic-eye/logistic-eye.png](logistic-eye/logistic-eye.png)
+
+## Gumowski Mira Attractor
+
+A rendering of the [Gumowski Mira attractor](https://paulbourke.net/fractals/GumowskiMira/)
+
+Colored points are drawn at coordinates x,y. 
+The coordinates are continuously modified according to:
+
+    f(x) = a*x+2*(1-a)*x*x/(1+x*x)**2
+	xnew = y+f(x)
+	ynew = f(xnew)-x
+
+The initial values for x,y and parameter a are continuously varied.
+
+    t=T=0;B=255;w=300// #GumowskiMira #p5js
+    f=x=>a*x+2*(1-a)*x*x/(1+x*x)**2
+    draw=_=>{t++||createCanvas(W=2*w,W)+noStroke()
+    background(0,T?8:B);x=y=4+4*sin(t/20);a=-.7-sin(t/70)/99
+    for(m=10;fill(T%B,(w+T)%B,(W+T++)%B),m--;)
+    for(k=1e3;k--;){x=y+f(u=x);y=f(x)-u;rect(w+y*17,w+x*17,2)}}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/36lgv2apG)
+
+The code on Github:
+
+* Javascript code file [sketch.js](gumowski_mira/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](gumowski_mira/index.html)
+
+A still image from the ever changing output:
+
+![gumowski_mira/gumowski_mira.png](gumowski_mira/gumowski_mira.png)
 
 ## Aizawa Attractor 2D
 
@@ -1038,7 +1156,7 @@ The code on Github:
 
 * HTML file to run javascript in browser: [index.html](aizawa-2d/index.html)
 
-A still image from the ever changing output;
+An animated GIF showing the output:
 
 ![aizawa-2d/aizawa-2d-cut.gif](aizawa-2d/aizawa-2d-cut.gif)
 

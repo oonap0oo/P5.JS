@@ -1148,3 +1148,96 @@ The code on Github:
 A still image from the ever changing output;
 
 ![golden-wave/golden-wave.png](golden-wave/golden-wave.png)
+
+## Swirling Sphere
+
+A sphere made up of individual colored disks rotates around it's vertical axis. The color of the disks changes creating swirling patterns. 
+
+    f=0;B=255;w=250;R=220;N=35// #p5js
+    draw=_=>{f++||createCanvas(W=2*w,W)+noStroke();background(0)
+    for(m=0,t=0;D=2*m+f/R,t<=PI;m++,t+=PI/N)for(k=f,d=D-PI;d<D+PI;k++,d+=TAU/N)
+    {fill((c=k*m/6)%B,(2*c)&B,(3*c)&B)
+    circle(w+R*(s=sin(t))*cos(d),w+.7*R*(y=s*sin(d))+.7*R*cos(t),5+4*y)}}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/T_g0SBqax)
+
+The code on Github:
+
+* Javascript code file [sketch.js](swirling-sphere/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](swirling-sphere/index.html)
+
+A still image from the ever changing output;
+
+![swirling-sphere/swirling-sphere.png](swirling-sphere/swirling-sphere.png)
+
+## Swirling Sphere 2
+
+A sphere made up of individual colored disks rotates around it's vertical axis. The top rotates faster then the bottom twisting the pattern of colored disks until the sphere seems to end up back at it's starting point.
+
+    f=0;B=255;R=230;r=.7*R;N=40// #p5js
+    draw=_=>{f++||createCanvas(W=2*B,W)+noStroke();background(0)
+    for(m=0,t=0;D=(m+5)*f/7e3,t<=PI;m++,t+=PI/N)
+    for(k=0,d=D-PI;d<D+PI;k++,d+=TAU/N)
+    {fill(c=(k&1)*B,(k&2)*B,B-c)
+    circle(B+R*(s=sin(t))*cos(d),B+r*(y=s*sin(d))+r*(z=cos(t)),4+2*y-z)}}
+
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/4xJGY_xKA)
+
+The code on Github:
+
+* Javascript code file [sketch.js](swirling-sphere2/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](swirling-sphere2/index.html)
+
+A still image from the ever changing output;
+
+![swirling-sphere2/swirling-sphere.png](swirling-sphere2/swirling-sphere2.png)		
+
+## Dancing Sphere
+
+dancing-sphere
+
+A sphere made up of individual colored disks twists around it's vertical axis continuously changing rotation direction. 
+
+    f=0;B=255;R=230;r=.7*R;N=45// #p5js
+    draw=_=>{f++||createCanvas(W=2*B,W)+noStroke();background(0)
+    for(m=0,t=0;D=sin(2*m/N+f/50),t<=PI;m++,t+=PI/N)for(k=0,d=D-PI;d<D+PI;k++,d+=TAU/N)
+    {fill(c=(k&3)*B,(m&4)*B,B-c)
+    circle(B+R*(s=sin(t))*cos(d),B+r*(y=s*sin(d))+r*(z=cos(t)),4+2*y-z)}}
+
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/_PX7FiOaE)
+
+The code on Github:
+
+* Javascript code file [sketch.js](dancing-sphere/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](dancing-sphere/index.html)
+
+A still image from the ever changing output;
+
+![dancing-sphere/dancing-sphere.png](dancing-sphere/dancing-sphere.png)
+
+## Christmas
+
+A christmas decoration is drawn with changing colors using less then 280 characters as usual.
+
+    t=0;B=255// #p5js
+    setup=_=>{createCanvas(W=2*B,W);noStroke()
+    for(y=W;y--;){fill(0,0,u=190-B*y/W);rect(0,y,W,1);fill(B,u);rect(random(W),y,2)}}
+    draw=_=>{k=0;P=t++>>5;for(a=55;fill(c=((P^k++)&3)*B,(c&1)*B,B-c),a>0;a-=12/(4+a))
+    circle(B+(r=a*3)*cos(a),30+8*a+.2*r*(q=sin(a)),9+4*q)}
+	
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/3DrzwBQ92)
+
+The code on Github:
+
+* Javascript code file [sketch.js](christmas/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](christmas/index.html)
+
+A still image from the ever changing output;
+
+![christmas/christmas.png](christmas/christmas.png)

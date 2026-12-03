@@ -1011,23 +1011,81 @@ A still image from the ever changing output;
 
 ![spherical-rosette-to-rings/spherical-rosette-to-rings.png](spherical-rosette-to-rings/spherical-rosette-to-rings.png)
 
+## Flame Attractor
+
+Using [info found online](http://www.3d-meier.de/tut19/Seite73.html)
+
+Each frame series of points are drawn with coordinates that are modified as following:
+
+    xnew = a*x/(1+y*y)-y/(1+x*x)
+    ynew = x
+
+Parameter a and initial values for x, y are modified continuously.
+
+    t=T=0;B=255;w=300// #p5js
+    draw=_=>{t||createCanvas(W=2*w,W)+noStroke();t&3?0:background(0,t?8:B)
+    for(m=15;x=.5+.4*sin(T/500),y=.5+.4*cos(T/600),a=1.5-.4    sin(T++/900),m--;)
+    for(k=~~(x*99);[x,y]=[a*x/(1+y*y)-y/(1+x*x),x],k--;)
+    rect(w+x*99,w-y*99,2);fill(a*170,x*B,y*B,99);t++}
+
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/xiWeTM9NV)
+
+The code on Github:
+
+* Javascript code file [sketch.js](flame-attractor/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](flame-attractor/index.html)
+
+A still image from the ever changing output:
+
+![flame-attractor/flame-attractor.png](flame-attractor/flame-attractor.png)
+
+## Pulsating Orbits
+
+Each frame series of points are drawn with coordinates that are modified as following:
+
+    xnew = sin(a*x-.95*y)
+	ynew = x
+
+The initial values for x and y are changing continuously.
+
+    t=T=0;B=255;w=300//Pulsating Orbits #p5js
+    draw=_=>{t||createCanvas(W=2*w,W)+noStroke()
+    t&1?0:background(0,t?16:B)
+    for(m=99;m--;){x=y=.5+.5*sin(q=T++/5e3);a=sin(q/TAU)
+    fill(c=B*x,B*abs(a),B-c)
+    for(k=~~(x*99);[x,y]=[sin(a*x-.95*y),x],k--;)
+    rect(w+x*w,w-y*w,2)}t++}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/sjiNQ2CaJ)
+
+The code on Github:
+
+* Javascript code file [sketch.js](pulsating-orbits/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](pulsating-orbits/index.html)
+
+A still image from the ever changing output:
+
+![pulsating-orbits/pulsating-orbits.png](pulsating-orbits/pulsating-orbits.png)
+
 ## Alien Whirl
 
 Each frame series of points are drawn with coordinates that are modified as following:
 
     xnew = sin(a*x-b*x**3-.9*y)
-	ynew = x
+    ynew = x
 
 The initial values of x and y are ramped from 0 to 60. The values of parameters a and b are also changing more slowly.
 
-	t=T=0;B=255;w=300;s=60// #p5js
-	draw=_=>{t||createCanvas(W=2*w,W)+noStroke()
-	t&1?0:background(0,t?16:B)
-	for(m=99;m--;){x=y=(T++%s)/s;a=sin(q=T/2e4);b=cos(q*PI)
-	fill(c=B*x,B*abs(a),B-c)
-	for(k=~~(x*60);[x,y]=[sin(a*x-b*x**3-.9*y),x],k--;)
-	rect(w+x*w,w-y*w,2)}t++}
-
+    t=T=0;B=255;w=300;s=60// #p5js
+    draw=_=>{t||createCanvas(W=2*w,W)+noStroke()
+    t&1?0:background(0,t?16:B)
+    for(m=99;m--;){x=y=(T++%s)/s;a=sin(q=T/2e4);b=cos(q*PI)
+    fill(c=B*x,B*abs(a),B-c)
+    for(k=~~(x*60);[x,y]=[sin(a*x-b*x**3-.9*y),x],k--;)
+    rect(w+x*w,w-y*w,2)}t++}
 
 
 [View/run this online](https://editor.p5js.org/KMoerman/sketches/sJY0hMou7)
@@ -1040,7 +1098,7 @@ The code on Github:
 
 A still image from the ever changing output;
 
-![alien-whirl/spherical-rosette-to-rings.png](alien-whirl/alien-whirl.png)
+![alien-whirl/alien-whirl.png](alien-whirl/alien-whirl.png)
 
 ## Alian Whirl 2
 
@@ -1062,8 +1120,31 @@ The code on Github:
 
 * HTML file to run javascript in browser: [index.html](alien-whirl/index2.html)
 
+A still image from the ever changing output:
+
+![alien-whirl/alien-whirl.png](alien-whirl/alien-whirl2.png)
+
+## Golden Wave
+
+Using the loadPixels() and updatePixels() functions the RGBA data of the image pixels is modified directly. 
+
+    t=0;w=300// #p5js
+    draw=_=>{t++||createCanvas(W=2*w,W)+pixelDensity(1)
+    loadPixels();p=pixels
+    for(x=W;q=1+.1*sin(x+t/16),X=W+x**3,x--;)
+    for(y=W;y--;){
+    p[k=4*(y*W+x)]=p[k+1]=(X-q*abs(y-w)-t/6)%255
+    p[k+3]=255}
+    updatePixels()}
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/dVseRrV3Y)
+
+The code on Github:
+
+* Javascript code file [sketch.js](golden-wave/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](golden-wave/index.html)
+
 A still image from the ever changing output;
 
-![alien-whirl/spherical-rosette-to-rings.png](alien-whirl/alien-whirl2.png)
-
-
+![golden-wave/golden-wave.png](golden-wave/golden-wave.png)

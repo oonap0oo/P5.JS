@@ -1011,6 +1011,59 @@ A still image from the ever changing output;
 
 ![spherical-rosette-to-rings/spherical-rosette-to-rings.png](spherical-rosette-to-rings/spherical-rosette-to-rings.png)
 
+## Aizawa Attractor
+
+This code displays a rotating rendering of the [Aizawa Attractor](http://www.3d-meier.de/tut19/Seite3.html) using an Euler approximation.
+
+    xnew = x+((z-.7)*x-3.5*y)*h
+	ynew = y+(3.5*x+(z-.7)*y)*h
+	znew = z+(.6+.95*z-z**3/3-(x*x+y*y)*(1+.25*z)+.1*z*x**3)*h
+
+h is the time step for the Euler approximation equal to 0.01
+
+The code uses the 3D features of p5*js by specifying WEBGL as argument in createCanvas()
+
+
+    t=0;h=.01;f=210
+    draw=_=>{t++||createCanvas(W=800,W,WEBGL)+noStroke()
+    rotate(t/30,[0,x=y=z=1,0]);background(0)
+    for(k=1e4;k--;){[x,y,z]=[x+((z-.7)*x-3.5*y)*h,y+(3.5*x+(z-.7)*y)*h,z+(.6+.95*z-z**3/3-(x*x+y*y)*(1+.25*z)+.1*z*x**3)*h];
+    push();translate(f*x,f*z-90,f*y);pop(box(2))}}
+
+[View this online. It will run very slowly online, best is to use the code file sketch.js and html file index.html to run the code in a browser locally.](https://editor.p5js.org/KMoerman/sketches/TnWNxuqVy)
+
+The code on Github:
+
+* Javascript code file [sketch.js](aizawa-attractor/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](aizawa-attractor/index.html)
+
+A still image from the ever changing output;
+
+![aizawa-attractor/aizawa-attractor-short.gif](aizawa-attractor/aizawa-attractor-short.gif)
+
+## Aizawa Attractor 2D
+
+This version also displays the Aizawa attractor but does not use the 3D features of p5*js.
+
+
+    t=0;h=.01;f=180;w=300
+    draw=_=>{createCanvas(2*w,2*w);noStroke(fill(w));background(x=y=z=1);c=cos(T=t++/50);s=sin(T)
+    for(k=1e4;k--;){[x,y,z]=[x+((z-.7)*x-3.5*y)*h,y+(3.5*x+(z-.7)*y)*h,z+(.6+.95*z-z**3/3-(x*x+y*y)*(1+.25*z)+.1*z*x**3)*h];
+    rect(w+f*(x*c-y*s),w+f*z-110,x*s+y*c+3)}}
+	
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/N554zI_nz)
+
+The code on Github:
+
+* Javascript code file [sketch.js](aizawa-2d/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](aizawa-2d/index.html)
+
+A still image from the ever changing output;
+
+![aizawa-2d/aizawa-2d-cut.gif](aizawa-2d/aizawa-2d-cut.gif)
+
 ## Flame Attractor
 
 Using [info found online](http://www.3d-meier.de/tut19/Seite73.html)
@@ -1241,3 +1294,5 @@ The code on Github:
 A still image from the ever changing output;
 
 ![christmas/christmas.png](christmas/christmas.png)
+
+

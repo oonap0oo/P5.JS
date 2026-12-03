@@ -1010,3 +1010,36 @@ The code on Github:
 A still image from the ever changing output;
 
 ![spherical-rosette-to-rings/spherical-rosette-to-rings.png](spherical-rosette-to-rings/spherical-rosette-to-rings.png)
+
+## Alien Whirl
+
+Each frame series of points are drawn with coordinates that are modified as following:
+
+    xnew = sin(a*x-b*x**3-.9*y)
+	ynew = x
+
+The initial values of x and y are ramped from 0 to 60. The values of parameters a and b are also changing more slowly.
+
+	t=T=0;B=255;w=300;s=60// #p5js
+	draw=_=>{t||createCanvas(W=2*w,W)+noStroke()
+	t&1?0:background(0,t?16:B)
+	for(m=99;m--;){x=y=(T++%s)/s;a=sin(q=T/2e4);b=cos(q*PI)
+	fill(c=B*x,B*abs(a),B-c)
+	for(k=~~(x*60);[x,y]=[sin(a*x-b*x**3-.9*y),x],k--;)
+	rect(w+x*w,w-y*w,2)}t++}
+
+
+
+[View/run this online](https://editor.p5js.org/KMoerman/sketches/sJY0hMou7)
+
+The code on Github:
+
+* Javascript code file [sketch.js](alien-whirl/sketch.js)
+
+* HTML file to run javascript in browser: [index.html](alien-whirl/index.html)
+
+A still image from the ever changing output;
+
+![alien-whirl/spherical-rosette-to-rings.png](alien-whirl/alien-whirl.png)
+
+
